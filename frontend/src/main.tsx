@@ -12,6 +12,7 @@ const Subscriptions = lazy(() => import('@/routes/subscriptions'));
 const Analytics = lazy(() => import('@/routes/analytics'));
 const Settings = lazy(() => import('@/routes/settings'));
 const Wealth = lazy(() => import('@/routes/wealth'));
+const SavingsPlan = lazy(() => import('@/routes/savings-plan'));
 const client = new QueryClient({
   defaultOptions: {
     queries: { staleTime: 30000, retry: 1, refetchOnWindowFocus: true },
@@ -37,6 +38,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/subscriptions" element={<Subscriptions />} />
               <Route path="/analytics" element={<Analytics />} />
               <Route path="/savings" element={<Wealth key="savings" kind="savings" />} />
+              <Route path="/savings-plan" element={<SavingsPlan />} />
               <Route
                 path="/investments"
                 element={<Wealth key="investments" kind="investments" />}

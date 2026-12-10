@@ -10,6 +10,8 @@ pnpm Workspaces, sin orquestador adicional. `frontend` (React, Vite), `backend` 
 
 ## Modelo y relaciones
 
+- Plan de ahorro: tablero independiente de 100 casillas, con confirmaciones únicas y progreso persistente. No altera los historiales financieros. Ver [contrato y guía](savings-plan.md).
+
 - Ahorros e inversión: tabla independiente `wealth_entries`, discriminada por savings/investments; concepto, destino libre, dirección aportación/retirada, importe, fecha y notas. No enlaza ni altera movimientos de gasto/ingreso. Ver [contrato y guía](wealth.md).
 
 - Categorías y plataformas: UUID, nombre único; las categorías incluyen color.

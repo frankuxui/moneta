@@ -30,12 +30,36 @@ describe.skipIf(!url)('PostgreSQL real y API', () => {
   });
   beforeEach(async () => {
     await pool.query(
-      'TRUNCATE wealth_entries,movements,subscriptions,platforms,categories,settings CASCADE',
+      'TRUNCATE savings_plan_cells,wealth_entries,movements,subscriptions,platforms,categories,settings CASCADE',
     );
     await pool.query('INSERT INTO settings DEFAULT VALUES');
   });
   afterAll(async () => {
     await pool.end();
+  });
+  it('confirma casillas sin duplicados, incluso concurrentes, y conserva el progreso', async () => {
+    expect((await api.get('/api/v1/savings-plan').expect(200)).body.savedCents).toBe('0');
+    await Promise.all(
+      Array.from({ length: 5 }, () =>
+        api.post('/api/v1/savings-plan/confirm').send({ number: 55 }).expect(200),
+      ),
+    );
+    await api.post('/api/v1/savings-plan/confirm').send({ number: 3 }).expect(200);
+    const { body } = await api.get('/api/v1/savings-plan').expect(200);
+    expect(body.savedCents).toBe('5800');
+    expect(body.remainingCents).toBe('499200');
+    expect(body.cells).toHaveLength(2);
+    expect(body.cells[1].amountCents).toBe('5500');
+    expect((await api.get('/api/v1/savings').expect(200)).body.total).toBe(0);
+    expect((await api.get('/api/v1/expenses').expect(200)).body.total).toBe(0);
+    for (const number of [0, 101, 2.5, '55']) {
+      await api.post('/api/v1/savings-plan/confirm').send({ number }).expect(422);
+    }
+    await api
+      .post('/api/v1/savings-plan/confirm')
+      .send({ number: 7, amountCents: '1' })
+      .expect(422);
+    expect((await api.get('/api/v1/savings-plan')).body.savedCents).toBe('5800');
   });
   it('CRUD, céntimos, filtros y totales', async () => {
     const created = await api.post('/api/v1/expenses').send(expense).expect(201);

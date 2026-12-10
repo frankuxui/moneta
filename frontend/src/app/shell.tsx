@@ -18,6 +18,7 @@ import {
   ChevronRight,
   PiggyBank,
   TrendingUp,
+  Grid2X2,
 } from 'lucide-react';
 import { todayMadrid } from '@moneta/shared';
 import { api } from '@/services/api';
@@ -29,6 +30,7 @@ const links = [
   { to: '/income', label: 'Ingresos', icon: ArrowDownLeft },
   { to: '/subscriptions', label: 'Suscripciones', icon: Repeat2 },
   { to: '/savings', label: 'Ahorros', icon: PiggyBank },
+  { to: '/savings-plan', label: 'Plan de ahorro', icon: Grid2X2 },
   { to: '/investments', label: 'Inversión', icon: TrendingUp },
   { to: '/analytics', label: 'Analíticas', icon: ChartNoAxesCombined },
   { to: '/categories', label: 'Categorías', icon: Shapes },

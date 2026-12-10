@@ -15,6 +15,8 @@ import {
   wealthInput,
   wealthOutput,
   wealthSummaryOutput,
+  savingsPlanInput,
+  savingsPlanOutput,
 } from '@moneta/shared';
 const schema = (value: z.ZodType, io: 'input' | 'output' = 'input') =>
   z.toJSONSchema(value, { target: 'openapi-3.0', io });
@@ -25,6 +27,28 @@ const error = {
   content: json(ref('Error')),
 };
 const paths: Record<string, unknown> = {};
+paths['/api/v1/savings-plan'] = {
+  get: {
+    summary: 'Tablero de ahorro independiente',
+    responses: {
+      200: { description: 'Progreso del reto', content: json(schema(savingsPlanOutput, 'output')) },
+      422: error,
+    },
+  },
+};
+paths['/api/v1/savings-plan/confirm'] = {
+  post: {
+    summary: 'Confirmar una casilla (idempotente; no mueve dinero)',
+    requestBody: { required: true, content: json(schema(savingsPlanInput)) },
+    responses: {
+      200: {
+        description: 'Progreso actualizado',
+        content: json(schema(savingsPlanOutput, 'output')),
+      },
+      422: error,
+    },
+  },
+};
 for (const [path, name, paginated] of [
   ['expenses', 'Movement', true],
   ['income', 'Movement', true],

@@ -16,6 +16,19 @@ import { sql } from 'drizzle-orm';
 const id = () => uuid('id').defaultRandom().primaryKey();
 const createdAt = () =>
   timestamp('created_at', { withTimezone: true, mode: 'string' }).defaultNow().notNull();
+export const savingsPlanCells = pgTable(
+  'savings_plan_cells',
+  {
+    number: integer('number').primaryKey(),
+    amountCents: bigint('amount_cents', { mode: 'bigint' }).notNull(),
+    date: date('date').notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    check('savings_plan_number', sql`${t.number} BETWEEN 1 AND 100`),
+    check('savings_plan_amount', sql`${t.amountCents} = ${t.number}::bigint * 100`),
+  ],
+);
 export const categories = pgTable('categories', {
   id: id(),
   name: text('name').notNull().unique(),
