@@ -46,19 +46,24 @@ function SavingsCell({ number, saved }: { number: number; saved: boolean }) {
           className={cn(
             'group relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl border border-border bg-background px-1 py-2 text-foreground tabular-nums outline-none transition duration-150 motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary hover:shadow-sm @2xl/board:min-h-17',
             saved &&
-              'border-primary/20 bg-secondary text-primary hover:translate-y-0 hover:shadow-none',
+              'border-highlight bg-highlight text-highlight-foreground hover:translate-y-0 hover:border-highlight hover:bg-highlight hover:shadow-none',
           )}
         >
           {saved && <Check aria-hidden="true" className="absolute top-1 right-1 size-3" />}
           <span
             className={cn(
               'font-heading text-lg font-semibold @2xl/board:text-xl',
-              saved && 'line-through decoration-primary/40',
+              saved && 'line-through decoration-highlight-foreground/60',
             )}
           >
             {number}
           </span>
-          <span className="text-micro tracking-wide text-muted-foreground">
+          <span
+            className={cn(
+              'text-micro tracking-wide text-muted-foreground',
+              saved && 'text-highlight-foreground/80',
+            )}
+          >
             {saved ? 'LISTO' : 'EUR'}
           </span>
         </button>
@@ -196,7 +201,9 @@ export default function SavingsPlanPage() {
               Por guardar
             </span>
             <span className="flex items-center gap-1.5">
-              <Check className="size-3 text-primary" aria-hidden="true" />
+              <span className="grid size-3 place-items-center rounded-sm bg-highlight text-highlight-foreground">
+                <Check className="size-2.5" aria-hidden="true" />
+              </span>
               Guardado y sellado
             </span>
           </div>
